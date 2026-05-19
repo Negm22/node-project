@@ -19,7 +19,10 @@ app.use(morgan("dev"))
 // app.use(expressSanitize())
 app.use(helmet())
 app.use(cors({
-    origin : "http://localhost:4200"
+     origin: [
+      'http://localhost:4200',
+      'https://angular-project-blush-nine.vercel.app'
+   ],
 }))
 const limiter = expressLimit.rateLimit({
     windowMs : 10 * 60 *1000,
